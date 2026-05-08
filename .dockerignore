@@ -1,0 +1,6 @@
+indexing/graph_store/graph.sqlite
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+.git

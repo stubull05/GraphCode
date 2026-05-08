@@ -1,0 +1,30 @@
+name: codeindex
+
+services:
+  codeindex:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: codeindex
+    environment:
+      - CODEGRAPH_BASE_PATH=/repos
+    volumes:
+      - C:\source\Git:/repos:ro
+      - graph_data:/app/indexing/graph_store
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: codeindex-frontend
+    environment:
+      - VITE_API_URL=http://codeindex:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - codeindex
+
+volumes:
+  graph_data:

@@ -1,0 +1,19 @@
+# Database (persisted via Docker volume)
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Claude Code session data
+.claude/
+
+# Task notes
+fixForFrontend.txt
